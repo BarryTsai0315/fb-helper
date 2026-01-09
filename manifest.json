@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "FB Noise Blocker (Linus Mode)",
+  "version": "0.1.0",
+  "description": "過濾營銷號、課程推銷與騙讚貼文。Filter out course-selling and engagement-bait posts on Facebook.",
+  "permissions": [],
+  "host_permissions": [
+    "*://*.facebook.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["*://*.facebook.com/*"],
+      "js": ["content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_end"
+    }
+  ],
+  "icons": {
+    "16": "icon.png",
+    "48": "icon.png",
+    "128": "icon.png"
+  }
+}

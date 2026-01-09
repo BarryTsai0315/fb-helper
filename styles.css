@@ -1,0 +1,75 @@
+/* Facebook Noise Blocker - Linus Torvalds Edition */
+
+/* The main container when blocked */
+.fnb-noise-post {
+    position: relative !important;
+    min-height: 50px !important;
+    height: 50px !important;
+    overflow: hidden !important;
+    margin-bottom: 12px !important;
+    border-radius: 8px !important;
+    background-color: #242526 !important; /* Dark mode FB background */
+    border: 1px solid #3e4042 !important;
+    cursor: pointer !important;
+    transition: all 0.3s ease !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+/* Hide all children of the post when blocked */
+.fnb-noise-post > *:not(.fnb-warning-label) {
+    display: none !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
+
+/* The warning label style */
+.fnb-warning-label {
+    width: 100%;
+    text-align: center;
+    color: #b0b3b8;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    user-select: none;
+    padding: 0 16px;
+    z-index: 9999;
+}
+
+.fnb-warning-label span {
+    display: inline-block;
+}
+
+/* Hover effect */
+.fnb-noise-post:hover {
+    background-color: #3a3b3c !important;
+    border-color: #555 !important;
+}
+
+.fnb-noise-post:hover .fnb-warning-label {
+    color: #e4e6eb;
+}
+
+/* Revealed state (when user clicks to show) */
+.fnb-revealed {
+    position: relative !important;
+    height: auto !important;
+    min-height: auto !important;
+    overflow: visible !important;
+    opacity: 1 !important;
+    filter: none !important;
+    border: 2px solid #eab308 !important; /* Yellow border to indicate it was blocked */
+}
+
+/* Add a small header when revealed so user can collapse again */
+.fnb-revealed::before {
+    content: "⚠️ 此貼文已被標記為廣告/垃圾訊息 (點擊邊框摺疊)";
+    display: block;
+    background: #eab308;
+    color: #000;
+    font-size: 12px;
+    text-align: center;
+    padding: 4px;
+    cursor: pointer;
+}
