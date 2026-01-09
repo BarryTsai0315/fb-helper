@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "FB Noise Blocker (Linus Mode)",
+  "name": "FB 廣告屏蔽大師",
   "version": "0.1.0",
-  "description": "過濾營銷號、課程推銷與騙讚貼文。Filter out course-selling and engagement-bait posts on Facebook.",
+  "description": "智慧摺疊臉書贊助廣告，點擊即可展開查看。不刪除、不封鎖，由你決定是否觀看，重拾清淨動態牆。",
   "permissions": [],
   "host_permissions": [
     "*://*.facebook.com/*"
@@ -16,8 +16,8 @@
     }
   ],
   "icons": {
-    "16": "icon.png",
-    "48": "icon.png",
-    "128": "icon.png"
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
   }
 }
