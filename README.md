@@ -1,182 +1,108 @@
-# Facebook Noise Blocker
+# FB 廣告屏蔽大師 (Facebook Ad Blocker)
 
-> A Chrome Extension to filter out unwanted content on Facebook
+> A Chrome Extension to filter out unwanted content on Facebook / 自動過濾 Facebook 上的贊助廣告與干擾內容
 
 **Version:** 0.1.0
 
----
-
-## 功能特色 (Features)
-
-### ✅ 已實現 (Implemented)
-- **贊助廣告過濾** - 自動偵測並摺疊 Facebook 上的贊助貼文（Sponsored Posts）
-  - 支援繁體中文「贊助」標籤
-  - 支援英文「Sponsored」標籤
-  - 能夠偵測 Facebook 的混淆技巧（將「贊」和「助」拆分到不同 HTML 元素）
-- **摺疊式介面** - 被過濾的貼文會縮減為 50px 的細橫槓，不佔用動態牆空間
-- **點擊切換** - 點擊摺疊欄可以展開查看內容，再點擊即可摺疊
-
-### 🚧 規劃中 (Planned)
-- 課程販售貼文偵測（基於關鍵字和評分系統）
-- Engagement Bait 偵測（騙讚/騙留言類貼文）
-- 使用者自訂過濾規則
-- 統計資訊面板
+![Feature Preview](assets/promo-1.png)
 
 ---
 
-## 安裝方式 (Installation)
+## 📖 簡介 (Introduction)
 
-### 方法一：開發者模式載入 (Developer Mode)
+**FB 廣告屏蔽大師** 是一個開源的 Chrome 擴充功能，專為提升 Facebook 瀏覽體驗而設計。它能自動偵測並摺疊動態牆上的「贊助廣告」與「干擾貼文」，還給你一個乾淨的社群空間。
 
-1. 下載或 Clone 此專案：
+本擴充功能的主要目標是**不完全隱藏**內容，而是將其**摺疊**，讓使用者保有最終的選擇權。
+
+---
+
+## ✨ 功能特色 (Features)
+
+### ✅ 目前功能
+- **智慧廣告過濾**：自動識別並摺疊「贊助」(Sponsored) 貼文。
+- **抗混淆偵測**：即使 Facebook 將「贊助」文字拆分成多個 HTML 元素，也能精準識別。
+- **無干擾介面**：廣告被摺疊成一條細橫槓，保持動態牆整潔。
+- **一鍵切換**：點擊摺疊欄即可展開查看內容，再次點擊即可收起。
+- **效能優化**：使用輕量級偵測機制，不影響網頁瀏覽速度。
+
+### 🚀 未來規劃
+- [ ] 課程販售貼文偵測
+- [ ] 釣魚/騙讚貼文 (Engagement Bait) 偵測
+- [ ] 自訂關鍵字過濾
+- [ ] 過濾統計儀表板
+
+---
+
+## 📸 實際效果 (Preview)
+
+安裝後，您的 Facebook 瀏覽體驗將獲得顯著改善：
+
+| 摺疊效果展示 | 操作示意 |
+|:---:|:---:|
+| ![Preview 2](assets/promo-2.png) | ![Preview 3](assets/promo-3.png) |
+
+> 廣告不再佔用大量版面，僅保留一條可點擊的提示欄。
+
+---
+
+## 🛠️ 安裝方式 (Installation)
+
+目前本擴充功能尚未上架 Chrome Web Store，請依照以下步驟手動安裝：
+
+### 步驟 1：下載專案
+1. 下載此專案的 ZIP 檔並解壓縮，或使用 Git Clone：
    ```bash
-   git clone https://github.com/your-username/fb-helper.git
-   cd fb-helper
+   git clone https://github.com/BarryTsai0315/fb-helper.git
    ```
 
-2. 開啟 Chrome 瀏覽器，前往擴充功能管理頁面：
-   ```
-   chrome://extensions/
-   ```
+### 步驟 2：載入擴充功能
+1. 開啟 Chrome 瀏覽器，在網址列輸入並前往：`chrome://extensions/`
+2. 開啟右上角的 **「開發人員模式」 (Developer mode)**。
+3. 點擊左上角的 **「載入未封裝項目」 (Load unpacked)**。
+4. 選擇本專案的資料夾 (`fb-helper`)。
 
-3. 啟用右上角的「開發人員模式」(Developer mode)
+![Installation Step](assets/promo-4.png)
 
-4. 點擊「載入未封裝項目」(Load unpacked)
-
-5. 選擇本專案的 `fb-helper` 資料夾
-
-6. 完成！擴充功能圖示應該會出現在工具列
-
-### 方法二：Chrome Web Store (未來)
-> 目前尚未上架 Chrome Web Store，敬請期待
+### 步驟 3：開始使用
+安裝完成後，重新整理 Facebook 頁面，擴充功能即會自動運作！
 
 ---
 
-## 使用說明 (Usage)
+## 📖 使用說明 (Usage)
 
-1. **安裝完成後**，前往 [Facebook](https://www.facebook.com)
-2. 瀏覽動態牆時，贊助貼文會自動被摺疊成細橫槓
-3. 摺疊欄會顯示：`🛡️ [已摺疊] 贊助廣告 (Sponsored) (點擊查看)`
-4. **點擊摺疊欄**可展開查看完整內容
-5. **再點擊貼文**可重新摺疊
+1. **自動運作**：瀏覽 Facebook 動態牆時，程式會自動掃描並摺疊廣告。
+2. **查看內容**：若對某則被摺疊的廣告感興趣，點擊 **「🛡️ [已摺疊] 贊助廣告」** 橫條即可展開。
+3. **重新摺疊**：展開後，再次點擊貼文內容區域，即可將其重新摺疊。
 
----
-
-## 檔案結構 (File Structure)
-
-```
-fb-helper/
-├── manifest.json       # Chrome Extension 設定檔
-├── content.js          # 核心過濾邏輯
-├── styles.css          # 摺疊樣式
-├── icon.png            # 擴充功能圖示 (128x128)
-└── README.md           # 說明文件
-```
+![Usage Demo](assets/promo-5.png)
 
 ---
 
-## 技術細節 (Technical Details)
+## 🔧 技術細節 (Technical Details)
 
-### 偵測機制
+本擴充功能使用純 JavaScript (Vanilla JS) 開發，無需額外依賴庫。
 
-本擴充功能採用以下策略偵測贊助廣告：
+- **偵測核心**：`content.js` 使用 MutationObserver 監聽 DOM 變動，並透過特定演算法識別「贊助」標籤的特徵（包含被混淆的 DOM 結構）。
+- **樣式處理**：`styles.css` 定義了摺疊狀態的視覺效果，使用 CSS Transform 確保動畫流暢。
 
-1. **Split Element Detection（分離元素偵測）**
-   - 掃描所有 `<span>` 元素
-   - 尋找單獨包含「贊」字的元素
-   - 在其父層容器中尋找「助」字
-   - 組合確認為「贊助」標籤
-
-2. **Direct Keyword Match（直接關鍵字匹配）**
-   - 偵測英文「Sponsored」關鍵字
-   - 確保僅匹配短文本（避免誤判）
-
-3. **Container Traversal（容器遍歷）**
-   - 從偵測到的標籤往上遍歷 DOM 樹
-   - 尋找 `role="article"` 或 `data-pagelet^="FeedUnit"`
-   - 若無標準屬性，使用深度啟發式演算法（往上 15 層）
-
-### 效能優化
-
-- **去重標記** - 使用 `data-fnb-checked` 屬性避免重複掃描
-- **限制掃描頻率** - 每 1.5 秒執行一次（可調整）
-- **輕量級 CSS** - 使用原生 CSS transform，無需 JavaScript 動畫
-
-### 相容性
-
-- **Chrome/Edge** - 支援 Manifest V3
-- **Facebook 版本** - 適用於 2026 年 1 月版本的 Facebook 網頁版
-- **語言** - 繁體中文 & English
-
----
-
-## 開發者資訊 (Development)
-
-### Debug 模式
-
-若要啟用詳細 console log，請修改 `content.js` 的第 8 行：
-
+### 自訂設定 (Developer)
+若您是開發者，可在 `content.js` 中調整以下參數：
 ```javascript
 const CONFIG = {
-    DEBUG: true,  // 設為 true 啟用 debug 訊息
-    SCAN_INTERVAL_MS: 1500
+    DEBUG: false,       // 開啟 Console 除錯訊息
+    SCAN_INTERVAL_MS: 1500 // 掃描頻率 (毫秒)
 };
 ```
 
-### 自訂掃描間隔
+---
 
-修改 `SCAN_INTERVAL_MS` 的值（單位：毫秒）：
-- 預設：1500ms (1.5 秒)
-- 更快速：1000ms (1 秒) - 較耗效能
-- 較省電：3000ms (3 秒) - 可能延遲偵測
+## 🤝 貢獻 (Contributing)
 
-### 擴展過濾規則
-
-未來版本將支援更多過濾條件，目前可在 `content.js` 的 `huntAndBlock()` 函數中新增自訂檢查邏輯。
+歡迎提交 Issue 回報問題，或發送 Pull Request 協助改進！
+如果您發現有無法過濾的廣告，請提供該廣告的截圖或 HTML 結構以便分析。
 
 ---
 
-## 已知問題 (Known Issues)
+## 📄 授權 (License)
 
-1. **Facebook DOM 結構變動** - Facebook 經常更新其網頁結構，可能導致偵測失效
-2. **動態載入延遲** - 快速滾動時，部分新載入貼文可能有 1-2 秒的偵測延遲
-3. **誤判可能性** - 極少數情況下可能誤判非贊助貼文（可點擊展開檢視）
-
----
-
-## 版本歷史 (Changelog)
-
-### v0.1.0 (2026-01-09)
-- ✨ 初始版本發布
-- ✅ 實現贊助廣告偵測（中文/英文）
-- ✅ 摺疊式 UI 介面
-- ✅ 點擊切換展開/摺疊
-- ✅ 支援 Facebook 混淆標籤偵測
-
----
-
-## 授權 (License)
-
-MIT License - 詳見 LICENSE 檔案
-
----
-
-## 貢獻 (Contributing)
-
-歡迎提交 Issue 或 Pull Request！
-
-如果你發現新的贊助廣告模式未被偵測到，請提供：
-1. 截圖
-2. Console log（開啟 DEBUG 模式）
-3. 該貼文的 HTML 結構（右鍵 > 檢查元素）
-
----
-
-## 聯絡方式 (Contact)
-
-- GitHub Issues: [提交問題](https://github.com/your-username/fb-helper/issues)
-- Email: your.email@example.com
-
----
-
-**免責聲明**: 本擴充功能僅供個人使用，不代表 Meta/Facebook 官方立場。使用本擴充功能的風險由使用者自行承擔。
+MIT License
