@@ -82,15 +82,32 @@
 
 本擴充功能使用純 JavaScript (Vanilla JS) 開發，無需額外依賴庫。
 
-- **偵測核心**：`content.js` 使用 MutationObserver 監聽 DOM 變動，並透過特定演算法識別「贊助」標籤的特徵（包含被混淆的 DOM 結構）。
+- **偵測核心**：`content.js` 使用 MutationObserver 監聽 DOM 變動，只處理「剛插入」的節點並同步判斷（callback 在繪製前執行，不用 debounce 以免被持續變動推遲）；低頻 interval 掃整份文件作安全網。Facebook 把「贊助」標籤放在 closed Shadow DOM，因此改以 `chrome.dom.openOrClosedShadowRoot` 讀取其文字，再比對多語詞庫。
+- **貼文外框**：Facebook 已移除 `role="article"`，改用版面結構判斷（高度夠、且父層是更高的垂直堆疊），不依賴 class 名稱。
+- **失效偵測**：偵測到異常徵兆（標籤讀不到、訊號不一致、找不到外框、長時間零命中）時，頁面頂端會出現「擋廣告功能可能已失效」橫幅。
 - **樣式處理**：`styles.css` 定義了摺疊狀態的視覺效果，使用 CSS Transform 確保動畫流暢。
+
+### 測試
+```bash
+node --test test/detect.test.js
+```
+
+### 隱私與回報
+- 失效橫幅的「回報問題」會開啟預填的 GitHub Issue，**必須由你手動送出**；「複製診斷資訊」則只複製到剪貼簿。
+- 診斷內容**僅含計數與環境資訊**：擴充版本、Chrome 版本、介面語言、觸發原因、掃描統計。
+- **不會**收集或上傳貼文內容、作者名稱、連結或任何個人資料，送出前可在橫幅內展開預覽。
+- 擴充功能使用 `storage` 權限，僅用來記錄「同一版本每天最多提醒一次」。
 
 ### 自訂設定 (Developer)
 若您是開發者，可在 `content.js` 中調整以下參數：
 ```javascript
 const CONFIG = {
-    DEBUG: false,       // 開啟 Console 除錯訊息
-    SCAN_INTERVAL_MS: 1500 // 掃描頻率 (毫秒)
+    DEBUG: false,           // 開啟 Console 除錯訊息
+    VERBOSE_BANNER: false,  // 測試用：頁面右下角顯示偵錯面板，即時列出所有 log／warn／error 並可一鍵複製（僅本機顯示，不自動送出）
+    SCAN_INTERVAL_MS: 1500, // 安全網掃描頻率 (毫秒)
+    LABEL_RETRY_MS: 2000,   // 標籤文字尚未就緒時，持續重試多久才放棄 (毫秒)
+    SETTLE_MS: 3000,        // 貼文掛載後等多久才評估「缺時間」訊號
+    NOTICE_COOLDOWN_MS: 24 * 60 * 60 * 1000 // 失效橫幅提醒間隔
 };
 ```
 

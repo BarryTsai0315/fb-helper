@@ -3,7 +3,7 @@
   "name": "FB 廣告屏蔽大師",
   "version": "0.1.0",
   "description": "智慧摺疊臉書贊助廣告，點擊即可展開查看。不刪除、不封鎖，由你決定是否觀看，重拾清淨動態牆。",
-  "permissions": [],
+  "permissions": ["storage"],
   "host_permissions": [
     "*://*.facebook.com/*"
   ],
